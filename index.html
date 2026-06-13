@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فنجان — كافيه</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&family=Cairo:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-deep:#0A0A0A;
+  --bg-card:#141414;
+  --bg-elevated:#1E1E1E;
+  --border:rgba(201,169,110,0.15);
+  --border-hover:rgba(201,169,110,0.4);
+  --gold:#C9A96E;
+  --gold-light:#E8D5A3;
+  --gold-dim:rgba(201,169,110,0.25);
+  --text-primary:#F5F3EE;
+  --text-secondary:#9A9590;
+  --text-dim:#5A5550;
+  --gradient-gold:linear-gradient(135deg,#C9A96E 0%,#8B6914 50%,#C9A96E 100%);
+  --gradient-hero:linear-gradient(160deg,#0A0A0A 0%,#141008 60%,#1a1205 100%);
+  --r:16px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg-deep);color:var(--text-primary);font-family:'Cairo',sans-serif;overflow-x:hidden;direction:rtl}
+
+/* ========= SCROLLBAR ========= */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#0A0A0A}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
+
+/* ========= NAV ========= */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1.4rem 5%;display:flex;align-items:center;justify-content:space-between;transition:all .4s ease;background:transparent}
+nav.scrolled{background:rgba(10,10,10,.96);border-bottom:1px solid var(--border);padding:1rem 5%}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:400;color:var(--gold);letter-spacing:.05em;text-decoration:none}
+.nav-logo span{font-style:italic;color:var(--text-primary)}
+.nav-links{display:flex;gap:2.2rem;align-items:center;list-style:none}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-family:'Cairo',sans-serif;font-size:.85rem;font-weight:300;letter-spacing:.08em;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:.55rem 1.4rem;border-radius:2px;font-family:'Cairo',sans-serif;font-size:.8rem;cursor:pointer;transition:all .3s;text-decoration:none}
+.nav-cta:hover{background:var(--gold);color:#0A0A0A}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:1px;background:var(--gold);transition:all .3s}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(10,10,10,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--text-primary);text-decoration:none;font-size:1.5rem;font-family:'Cormorant Garamond',serif;font-style:italic;transition:color .3s}
+.mobile-menu a:hover{color:var(--gold)}
+.menu-close{position:absolute;top:2rem;left:2rem;font-size:2rem;color:var(--gold);cursor:pointer;background:none;border:none}
+
+/* ========= HERO ========= */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 8%;position:relative;overflow:hidden;background:var(--gradient-hero)}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80') center/cover no-repeat;opacity:.18;filter:saturate(.7) brightness(.6)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,#0A0A0A 30%,transparent 100%)}
+.hero-noise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.4;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:720px}
+.hero-overline{font-family:'Jost',sans-serif;font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem;display:flex;align-items:center;gap:1rem}
+.hero-overline::before{content:'';width:40px;height:1px;background:var(--gold);display:inline-block}
+.hero-headline{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3.5rem,9vw,8rem);line-height:.92;color:var(--text-primary);margin-bottom:1.5rem}
+.hero-headline em{font-style:italic;color:var(--gold)}
+.hero-sub{font-family:'Cairo',sans-serif;font-weight:300;font-size:1rem;line-height:1.85;color:var(--text-secondary);margin-bottom:3rem;max-width:480px;letter-spacing:.03em}
+.hero-actions{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center}
+.btn-primary{background:var(--gradient-gold);color:#0A0A0A;padding:.85rem 2.4rem;border:none;border-radius:2px;font-family:'Cairo',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;letter-spacing:.08em;transition:all .35s;text-decoration:none;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,169,110,.3)}
+.btn-ghost{background:transparent;border:1px solid rgba(201,169,110,.4);color:var(--gold);padding:.83rem 2.4rem;border-radius:2px;font-family:'Cairo',sans-serif;font-weight:300;font-size:.9rem;cursor:pointer;letter-spacing:.08em;transition:all .35s;text-decoration:none;display:inline-block}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(201,169,110,.06);transform:translateY(-2px)}
+.hero-stats{position:relative;z-index:2;display:flex;gap:3rem;margin-top:5rem;padding-top:3rem;border-top:1px solid var(--border)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--gold);line-height:1}
+.stat-label{font-family:'Cairo',sans-serif;font-size:.72rem;color:var(--text-dim);letter-spacing:.15em;text-transform:uppercase;margin-top:.3rem}
+.scroll-hint{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;z-index:2;animation:floatY 2s ease-in-out infinite}
+.scroll-hint span{font-family:'Cairo',sans-serif;font-size:.6rem;color:var(--text-dim);letter-spacing:.2em;text-transform:uppercase}
+.scroll-arrow{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent)}
+@keyframes floatY{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ========= SECTIONS ========= */
+section{padding:7rem 8%}
+.section-overline{font-family:'Jost',sans-serif;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+.section-overline::before{content:'';width:30px;height:1px;background:var(--gold)}
+.section-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,5vw,3.8rem);color:var(--text-primary);margin-bottom:1rem}
+.section-title em{font-style:italic;color:var(--gold)}
+.section-sub{font-family:'Cairo',sans-serif;font-weight:300;font-size:.95rem;color:var(--text-secondary);line-height:1.85;max-width:520px}
+.divider{width:60px;height:1px;background:var(--gradient-gold);margin:2.5rem 0}
+
+/* ========= ABOUT ========= */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;margin-top:5rem}
+.about-img-wrap{position:relative}
+.about-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);filter:brightness(.85) saturate(.9)}
+.about-img-badge{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--bg-card);border:1px solid var(--border);padding:1.5rem;border-radius:var(--r);text-align:center}
+.badge-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--gold);font-weight:300;line-height:1}
+.badge-text{font-family:'Cairo',sans-serif;font-size:.7rem;color:var(--text-secondary);letter-spacing:.1em;text-transform:uppercase}
+.about-text p{font-family:'Cairo',sans-serif;font-weight:300;font-size:.95rem;line-height:1.9;color:var(--text-secondary);margin-bottom:1.5rem}
+.about-features{display:flex;flex-direction:column;gap:1.2rem;margin-top:2rem}
+.feature-item{display:flex;align-items:flex-start;gap:1rem}
+.feature-icon{width:36px;height:36px;background:var(--gold-dim);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.feature-title{font-family:'Cairo',sans-serif;font-weight:600;font-size:.85rem;color:var(--text-primary);margin-bottom:.2rem}
+.feature-desc{font-family:'Cairo',sans-serif;font-weight:300;font-size:.8rem;color:var(--text-dim)}
+
+/* ========= MENU ========= */
+.menu-section{background:var(--bg-card)}
+.menu-tabs{display:flex;gap:.5rem;margin:3rem 0 3.5rem;flex-wrap:wrap}
+.tab-btn{background:transparent;border:1px solid var(--border);color:var(--text-secondary);padding:.6rem 1.6rem;border-radius:2px;font-family:'Cairo',sans-serif;font-size:.82rem;cursor:pointer;transition:all .3s;letter-spacing:.05em}
+.tab-btn.active{background:var(--gold);color:#0A0A0A;border-color:var(--gold);font-weight:600}
+.tab-btn:hover:not(.active){border-color:var(--gold);color:var(--gold)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.menu-card{background:var(--bg-deep);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:all .4s ease;cursor:pointer;position:relative}
+.menu-card:hover{border-color:var(--border-hover);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.menu-card-img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
+.menu-card:hover .menu-card-img{transform:scale(1.06)}
+.menu-card-img-wrap{overflow:hidden;position:relative}
+.menu-card-badge{position:absolute;top:.8rem;right:.8rem;background:var(--gold);color:#0A0A0A;font-family:'Cairo',sans-serif;font-size:.65rem;font-weight:700;padding:.25rem .7rem;border-radius:2px;letter-spacing:.08em;text-transform:uppercase}
+.menu-card-body{padding:1.4rem}
+.menu-card-cat{font-family:'Jost',sans-serif;font-size:.6rem;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem}
+.menu-card-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;color:var(--text-primary);margin-bottom:.5rem}
+.menu-card-desc{font-family:'Cairo',sans-serif;font-size:.78rem;color:var(--text-dim);line-height:1.7;margin-bottom:1.2rem;font-weight:300}
+.menu-card-footer{display:flex;align-items:center;justify-content:space-between}
+.menu-price{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);font-weight:400}
+.menu-price span{font-family:'Cairo',sans-serif;font-size:.7rem;color:var(--text-dim);margin-right:.3rem}
+.add-btn{width:34px;height:34px;background:var(--gold-dim);border:1px solid var(--border);border-radius:50%;color:var(--gold);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.add-btn:hover{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+
+/* ========= SPECIALS ========= */
+.specials-grid{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;margin-top:3rem}
+.special-hero-card{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;cursor:pointer}
+.special-hero-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.special-hero-card:hover img{transform:scale(1.05)}
+.special-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.9) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:2.5rem}
+.special-small{display:flex;flex-direction:column;gap:1.5rem}
+.special-sm-card{position:relative;border-radius:var(--r);overflow:hidden;flex:1;cursor:pointer}
+.special-sm-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.special-sm-card:hover img{transform:scale(1.08)}
+.special-sm-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.85),transparent 70%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem}
+
+/* ========= ORDER ========= */
+.order-section{background:linear-gradient(135deg,#0d0b08 0%,#141008 100%)}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:4rem;align-items:start}
+.order-steps{display:flex;flex-direction:column;gap:2rem}
+.order-step{display:flex;gap:1.5rem;align-items:flex-start}
+.step-num{width:44px;height:44px;background:transparent;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);flex-shrink:0}
+.step-title{font-family:'Cairo',sans-serif;font-weight:600;font-size:.95rem;color:var(--text-primary);margin-bottom:.35rem}
+.step-desc{font-family:'Cairo',sans-serif;font-weight:300;font-size:.82rem;color:var(--text-dim);line-height:1.7}
+.order-connector{width:1px;height:2rem;background:var(--border);margin-right:1.2rem;margin-top:-.5rem}
+
+/* ========= ORDER FORM ========= */
+.order-form{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:2.5rem}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold);margin-bottom:.5rem}
+.form-sub{font-family:'Cairo',sans-serif;font-size:.8rem;color:var(--text-dim);margin-bottom:2rem}
+.form-group{margin-bottom:1.4rem}
+.form-group label{display:block;font-family:'Cairo',sans-serif;font-size:.75rem;color:var(--text-secondary);letter-spacing:.1em;margin-bottom:.5rem;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg-deep);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;color:var(--text-primary);font-family:'Cairo',sans-serif;font-size:.88rem;outline:none;transition:border-color .3s;direction:rtl}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group select option{background:var(--bg-card)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cart-mini{background:var(--bg-deep);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:1.5rem;min-height:60px;font-family:'Cairo',sans-serif;font-size:.82rem;color:var(--text-dim)}
+.cart-mini-empty{text-align:center;padding:.8rem;color:var(--text-dim)}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)}
+.cart-item:last-child{border-bottom:none}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding:.8rem 0;border-top:1px solid var(--border);margin-top:.5rem}
+.cart-total-label{font-family:'Cairo',sans-serif;font-size:.8rem;color:var(--text-secondary)}
+.cart-total-num{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold)}
+.btn-order{width:100%;background:var(--gradient-gold);border:none;color:#0A0A0A;padding:1rem;border-radius:8px;font-family:'Cairo',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer;letter-spacing:.08em;transition:all .3s;margin-top:.5rem}
+.btn-order:hover{box-shadow:0 8px 30px rgba(201,169,110,.35);transform:translateY(-1px)}
+
+/* ========= DELIVERY ZONE ========= */
+.delivery-section{background:var(--bg-card)}
+.delivery-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:4rem;align-items:center}
+.delivery-map{background:var(--bg-deep);border:1px solid var(--border);border-radius:var(--r);height:380px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.map-circles{position:relative;width:280px;height:280px}
+.map-ring{position:absolute;border-radius:50%;border:1px solid;left:50%;top:50%;transform:translate(-50%,-50%);animation:pulse-ring 3s ease-in-out infinite}
+.map-ring:nth-child(1){width:80px;height:80px;border-color:var(--gold);animation-delay:0s;background:var(--gold-dim)}
+.map-ring:nth-child(2){width:150px;height:150px;border-color:rgba(201,169,110,.4);animation-delay:.5s}
+.map-ring:nth-child(3){width:220px;height:220px;border-color:rgba(201,169,110,.2);animation-delay:1s}
+.map-ring:nth-child(4){width:290px;height:290px;border-color:rgba(201,169,110,.08);animation-delay:1.5s}
+.map-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.map-dot{width:16px;height:16px;background:var(--gold);border-radius:50%;margin:0 auto .4rem;box-shadow:0 0 20px var(--gold)}
+.map-label{font-family:'Cairo',sans-serif;font-size:.65rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase}
+@keyframes pulse-ring{0%,100%{opacity:1}50%{opacity:.4;transform:translate(-50%,-50%) scale(1.03)}}
+.delivery-info{display:flex;flex-direction:column;gap:1.5rem}
+.delivery-card{background:var(--bg-deep);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;display:flex;gap:1.2rem;align-items:flex-start;transition:border-color .3s}
+.delivery-card:hover{border-color:var(--border-hover)}
+.delivery-icon{width:42px;height:42px;background:var(--gold-dim);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.delivery-card-title{font-family:'Cairo',sans-serif;font-weight:600;font-size:.9rem;color:var(--text-primary);margin-bottom:.3rem}
+.delivery-card-desc{font-family:'Cairo',sans-serif;font-weight:300;font-size:.8rem;color:var(--text-dim);line-height:1.6}
+
+/* ========= TESTIMONIALS ========= */
+.testimonials-wrap{overflow:hidden;margin-top:4rem;position:relative}
+.testimonials-track{display:flex;gap:1.5rem;animation:scroll-left 25s linear infinite}
+.testimonials-track:hover{animation-play-state:paused}
+.testimonial-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:2rem;min-width:300px;max-width:300px;flex-shrink:0}
+.stars{color:var(--gold);font-size:.9rem;margin-bottom:1rem;letter-spacing:.1em}
+.t-quote{font-family:'Cairo',sans-serif;font-size:.85rem;line-height:1.8;color:var(--text-secondary);font-weight:300;margin-bottom:1.2rem;font-style:italic}
+.t-author{font-family:'Cairo',sans-serif;font-size:.78rem;color:var(--gold);font-weight:600}
+.t-role{font-family:'Cairo',sans-serif;font-size:.7rem;color:var(--text-dim)}
+@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ========= CONTACT / CTA ========= */
+.cta-section{text-align:center;padding:7rem 8%;background:var(--bg-deep);position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(201,169,110,.08) 0%,transparent 70%);pointer-events:none}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:300;color:var(--text-primary);margin-bottom:1rem}
+.cta-title em{font-style:italic;color:var(--gold)}
+.cta-sub{font-family:'Cairo',sans-serif;font-weight:300;font-size:.95rem;color:var(--text-secondary);margin-bottom:3rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.8}
+.contact-grid{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:4rem}
+.contact-card{display:flex;align-items:center;gap:1rem;background:var(--bg-card);border:1px solid var(--border);padding:1rem 2rem;border-radius:var(--r);text-decoration:none;transition:all .3s;min-width:200px}
+.contact-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.contact-icon{font-size:1.3rem}
+.contact-label{font-family:'Cairo',sans-serif;font-size:.7rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.1em}
+.contact-val{font-family:'Cairo',sans-serif;font-size:.88rem;color:var(--text-primary);font-weight:300}
+
+/* ========= FOOTER ========= */
+footer{background:#070707;border-top:1px solid var(--border);padding:4rem 8% 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold);margin-bottom:1rem}
+.footer-brand-sub{font-family:'Cairo',sans-serif;font-size:.8rem;color:var(--text-dim);line-height:1.7;font-weight:300}
+.footer-title{font-family:'Cairo',sans-serif;font-size:.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:.2em;margin-bottom:1.2rem;font-weight:600}
+.footer-links{display:flex;flex-direction:column;gap:.7rem}
+.footer-links a{font-family:'Cairo',sans-serif;font-size:.82rem;color:var(--text-dim);text-decoration:none;transition:color .3s;font-weight:300}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem}
+.footer-copy{font-family:'Cairo',sans-serif;font-size:.75rem;color:var(--text-dim)}
+.footer-social{display:flex;gap:1rem}
+.social-btn{width:34px;height:34px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-dim);text-decoration:none;font-size:.8rem;transition:all .3s}
+.social-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ========= NOTIFICATION ========= */
+.notif{position:fixed;bottom:2rem;right:2rem;background:var(--bg-card);border:1px solid var(--gold);padding:1rem 1.5rem;border-radius:var(--r);z-index:999;display:flex;gap:.8rem;align-items:center;transform:translateX(150%);transition:transform .4s cubic-bezier(.22,.61,.36,1);max-width:300px}
+.notif.show{transform:translateX(0)}
+.notif-icon{font-size:1.3rem}
+.notif-text{font-family:'Cairo',sans-serif;font-size:.82rem;color:var(--text-primary);font-weight:300}
+
+/* ========= CART FLOAT ========= */
+.cart-float{position:fixed;bottom:2rem;left:2rem;background:var(--gradient-gold);color:#0A0A0A;width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;font-size:1.4rem;display:flex;align-items:center;justify-content:center;z-index:100;transition:all .3s;box-shadow:0 4px 20px rgba(201,169,110,.4)}
+.cart-float:hover{transform:scale(1.1)}
+.cart-count{position:absolute;top:-4px;right:-4px;background:#0A0A0A;color:var(--gold);width:20px;height:20px;border-radius:50%;font-family:'Cairo',sans-serif;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold)}
+
+/* ========= RESPONSIVE ========= */
+@media(max-width:1024px){
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .order-grid{grid-template-columns:1fr;gap:3rem}
+  .delivery-grid{grid-template-columns:1fr;gap:3rem}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .specials-grid{grid-template-columns:1fr}
+  .special-hero-card{aspect-ratio:3/2}
+  .special-small{flex-direction:row}
+  .special-sm-card{min-height:200px}
+}
+@media(max-width:768px){
+  nav{padding:1.2rem 5%}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{padding:6rem 6% 4rem}
+  .hero-stats{gap:1.8rem;flex-wrap:wrap}
+  section{padding:5rem 6%}
+  .about-img-badge{right:.5rem;bottom:-.5rem}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .delivery-map{height:280px}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{flex-direction:column;align-items:stretch}
+  .contact-card{min-width:unset}
+}
+@media(max-width:480px){
+  .hero-headline{font-size:3rem}
+  .menu-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;align-items:flex-start}
+  .btn-primary,.btn-ghost{width:100%;text-align:center}
+}
+
+/* ========= ANIMATIONS ========= */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">فنجان <span>Café</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">عن فنجان</a></li>
+    <li><a href="#menu">القائمة</a></li>
+    <li><a href="#specials">العروض</a></li>
+    <li><a href="#order">اطلب الآن</a></li>
+    <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="menu-close" onclick="toggleMenu()">✕</button>
+  <a href="#about" onclick="toggleMenu()">عن فنجان</a>
+  <a href="#menu" onclick="toggleMenu()">القائمة</a>
+  <a href="#specials" onclick="toggleMenu()">العروض</a>
+  <a href="#order" onclick="toggleMenu()">اطلب الآن</a>
+  <a href="#contact" onclick="toggleMenu()">تواصل معنا</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <div class="hero-overline">فنجان — قهوة راقية</div>
+    <h1 class="hero-headline">
+      من حبة البن<br>
+      <em>إلى روحك</em>
+    </h1>
+    <p class="hero-sub">تجربة قهوة استثنائية، مصنوعة بشغف حقيقي من أجود حبوب البن العربي المختارة بعناية. كل فنجان حكاية لها عمق وأصالة.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">اكتشف القائمة</a>
+      <a href="#order" class="btn-ghost">اطلب توصيل</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">+50</div>
+      <div class="stat-label">منتج في القائمة</div>
+    </div>
+    <div>
+      <div class="stat-num">٣٠</div>
+      <div class="stat-label">دقيقة توصيل</div>
+    </div>
+    <div>
+      <div class="stat-num">٥★</div>
+      <div class="stat-label">تقييم العملاء</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>اكتشف</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-overline">قصتنا</div>
+  <h2 class="section-title">فنجان واحد يغيّر <em>يومك</em></h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-img-wrap fade-up">
+      <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?w=700&q=80" alt="فنجان كافيه" class="about-img">
+      <div class="about-img-badge">
+        <div class="badge-num">٢٠١٨</div>
+        <div class="badge-text">تأسس</div>
+      </div>
+    </div>
+    <div class="about-text fade-up">
+      <p>في فنجان، نؤمن بأن القهوة ليست مجرد مشروب — هي لحظة تستحق الاهتمام. منذ تأسيسنا، نختار أجود حبوب البن من مزارع إثيوبيا والبرازيل وكولومبيا، ونحمّصها بعناية لنقدم لك تجربة لا تُنسى.</p>
+      <p>كل تفصيلة في مكاننا مصممة لتريح روحك، من ديكور المكان الدافئ إلى صوت ماكينة القهوة، حتى أول رشفة في فنجانك.</p>
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-icon">☕</div>
+          <div>
+            <div class="feature-title">حبوب مختارة بعناية</div>
+            <div class="feature-desc">نستورد حبوب البن من أفضل المزارع العالمية مباشرةً</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔥</div>
+          <div>
+            <div class="feature-title">تحميص طازج يومياً</div>
+            <div class="feature-desc">نحمّص كميات محدودة يومياً لضمان أقصى درجات الطزاجة</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🎨</div>
+          <div>
+            <div class="feature-title">باريستا محترف</div>
+            <div class="feature-desc">فريقنا مدرب على أعلى معايير صناعة القهوة الاحترافية</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🚀</div>
+          <div>
+            <div class="feature-title">توصيل سريع</div>
+            <div class="feature-desc">نوصلك في ٣٠ دقيقة أو أقل مع ضمان وصول القهوة ساخنة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="section-overline">قائمتنا</div>
+  <h2 class="section-title">اختر <em>فنجانك</em></h2>
+  <div class="divider"></div>
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="filterMenu('all',this)">الكل</button>
+    <button class="tab-btn" onclick="filterMenu('hot',this)">☕ قهوة ساخنة</button>
+    <button class="tab-btn" onclick="filterMenu('cold',this)">🧊 قهوة باردة</button>
+    <button class="tab-btn" onclick="filterMenu('special',this)">✨ تخصصية</button>
+    <button class="tab-btn" onclick="filterMenu('food',this)">🥐 مأكولات</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- SPECIALS -->
+<section id="specials">
+  <div class="section-overline">العروض</div>
+  <h2 class="section-title">الموسم <em>الجديد</em></h2>
+  <div class="divider"></div>
+  <div class="specials-grid fade-up">
+    <div class="special-hero-card" onclick="addToCartByName('سيزونال لاتيه',65)">
+      <img src="https://images.unsplash.com/photo-1485808191679-5f86510bd9d7?w=900&q=80" alt="سيزونال">
+      <div class="special-overlay">
+        <div class="section-overline" style="margin:0 0 .5rem;font-size:.6rem">عرض محدود</div>
+        <div class="section-title" style="font-size:1.8rem;margin:0 0 .5rem;color:#F5F3EE">سيزونال لاتيه</div>
+        <p style="font-family:Cairo,sans-serif;font-size:.8rem;color:rgba(245,243,238,.7);font-weight:300;margin-bottom:1rem">خليط ساحر من القرفة والهيل وحليب الكاجو المحمّص</p>
+        <div style="display:flex;align-items:center;gap:1rem">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#C9A96E">٦٥ ج</span>
+          <span class="btn-primary" style="font-size:.75rem;padding:.5rem 1.2rem;cursor:pointer">أضف للطلب</span>
+        </div>
+      </div>
+    </div>
+    <div class="special-small">
+      <div class="special-sm-card" onclick="addToCartByName('كولد فوم إسبريسو',55)">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="كولد فوم">
+        <div class="special-sm-overlay">
+          <div style="font-family:Cairo,sans-serif;font-size:.65rem;color:#C9A96E;letter-spacing:.2em;text-transform:uppercase">جديد</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#F5F3EE">كولد فوم إسبريسو</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#C9A96E">٥٥ ج</div>
+        </div>
+      </div>
+      <div class="special-sm-card" onclick="addToCartByName('بستاشيو لاتيه',60)">
+        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80" alt="بستاشيو">
+        <div class="special-sm-overlay">
+          <div style="font-family:Cairo,sans-serif;font-size:.65rem;color:#C9A96E;letter-spacing:.2em;text-transform:uppercase">الأكثر طلباً</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#F5F3EE">بستاشيو لاتيه</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#C9A96E">٦٠ ج</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section id="order" class="order-section">
+  <div class="section-overline">اطلب الآن</div>
+  <h2 class="section-title">توصيل لـ <em>بابك</em></h2>
+  <div class="divider"></div>
+  <div class="order-grid">
+    <div>
+      <div class="order-steps">
+        <div class="order-step">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div class="step-num">١</div>
+            <div class="order-connector"></div>
+          </div>
+          <div>
+            <div class="step-title">اختر من القائمة</div>
+            <div class="step-desc">تصفح قائمتنا الكاملة واضغط + لأي منتج يعجبك، هيتضاف لطلبك تلقائياً</div>
+          </div>
+        </div>
+        <div class="order-step">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div class="step-num">٢</div>
+            <div class="order-connector"></div>
+          </div>
+          <div>
+            <div class="step-title">أدخل بياناتك</div>
+            <div class="step-desc">اسمك ورقمك وعنوان التوصيل — عملية بسيطة وسريعة</div>
+          </div>
+        </div>
+        <div class="order-step">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div class="step-num">٣</div>
+          </div>
+          <div>
+            <div class="step-title">استلم طلبك طازجاً</div>
+            <div class="step-desc">باريستانا يجهّز طلبك فور استلامه ويوصله لك في أقل من ٣٠ دقيقة</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:3rem;padding:2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);margin-bottom:1rem">مناطق التوصيل</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+          <div style="display:flex;align-items:center;gap:.6rem"><span style="color:var(--gold)">✓</span><span style="font-family:Cairo,sans-serif;font-size:.82rem;color:var(--text-secondary)">وسط المدينة — ٥ ج</span></div>
+          <div style="display:flex;align-items:center;gap:.6rem"><span style="color:var(--gold)">✓</span><span style="font-family:Cairo,sans-serif;font-size:.82rem;color:var(--text-secondary)">الضاحية الشمالية — ١٠ ج</span></div>
+          <div style="display:flex;align-items:center;gap:.6rem"><span style="color:var(--gold)">✓</span><span style="font-family:Cairo,sans-serif;font-size:.82rem;color:var(--text-secondary)">المدينة الجديدة — ١٠ ج</span></div>
+          <div style="display:flex;align-items:center;gap:.6rem"><span style="color:var(--gold)">✓</span><span style="font-family:Cairo,sans-serif;font-size:.82rem;color:var(--text-secondary)">الجامعة والمعاهد — ٨ ج</span></div>
+          <div style="display:flex;align-items:center;gap:.6rem"><span style="color:var(--gold)">✓</span><span style="font-family:Cairo,sans-serif;font-size:.82rem;color:var(--text-secondary)">حي الزهور — ٧ ج</span></div>
+          <div style="display:flex;align-items:center;gap:.6rem"><span style="color:var(--gold)">✓</span><span style="font-family:Cairo,sans-serif;font-size:.82rem;color:var(--text-secondary)">خارج النطاق — ٢٠ ج</span></div>
+        </div>
+        <div style="margin-top:1.2rem;padding:.8rem;background:var(--gold-dim);border-radius:8px;font-family:Cairo,sans-serif;font-size:.78rem;color:var(--gold);text-align:center">🎁 توصيل مجاني عند الطلب فوق ٢٥٠ جنيه</div>
+      </div>
+    </div>
+    <div class="order-form">
+      <div class="form-title">طلبك</div>
+      <div class="form-sub">أضف منتجاتك من القائمة أعلاه، ثم أكمل بياناتك</div>
+      <div class="cart-mini" id="cartMini">
+        <div class="cart-mini-empty">🛒 لا يوجد منتجات بعد — تصفح القائمة وأضف!</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>الاسم</label>
+          <input type="text" id="fname" placeholder="اسمك الكريم">
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="fphone" placeholder="01xxxxxxxxx">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>عنوان التوصيل</label>
+        <input type="text" id="faddress" placeholder="الشارع، الحي، المدينة">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>وقت التوصيل</label>
+          <select id="ftime">
+            <option>أسرع ما يمكن</option>
+            <option>خلال ساعة</option>
+            <option>وقت محدد</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>طريقة الدفع</label>
+          <select id="fpay">
+            <option>كاش عند الاستلام</option>
+            <option>محفظة فودافون كاش</option>
+            <option>انستاباي</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>ملاحظات إضافية</label>
+        <textarea id="fnotes" placeholder="مثلاً: بدون سكر، حليب صويا، ..."></textarea>
+      </div>
+      <button class="btn-order" onclick="submitOrder()">🛵 اطلب الآن</button>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY MAP -->
+<section class="delivery-section">
+  <div class="section-overline">التوصيل</div>
+  <h2 class="section-title">نوصلك في <em>لمح البصر</em></h2>
+  <div class="divider"></div>
+  <div class="delivery-grid">
+    <div class="delivery-map">
+      <div class="map-circles">
+        <div class="map-ring"></div>
+        <div class="map-ring"></div>
+        <div class="map-ring"></div>
+        <div class="map-ring"></div>
+        <div class="map-center">
+          <div class="map-dot"></div>
+          <div class="map-label">فنجان كافيه</div>
+        </div>
+      </div>
+    </div>
+    <div class="delivery-info">
+      <div class="delivery-card">
+        <div class="delivery-icon">⚡</div>
+        <div>
+          <div class="delivery-card-title">توصيل سريع ٣٠ دقيقة</div>
+          <div class="delivery-card-desc">نضمن وصول طلبك طازجاً وساخناً خلال ٣٠ دقيقة من تأكيد الطلب</div>
+        </div>
+      </div>
+      <div class="delivery-card">
+        <div class="delivery-icon">📍</div>
+        <div>
+          <div class="delivery-card-title">تتبع طلبك لحظة بلحظة</div>
+          <div class="delivery-card-desc">بعد تأكيد طلبك سنرسل لك رابط لمتابعة الدليفري مباشرة على الواتساب</div>
+        </div>
+      </div>
+      <div class="delivery-card">
+        <div class="delivery-icon">🎁</div>
+        <div>
+          <div class="delivery-card-title">توصيل مجاني ٢٥٠ج+</div>
+          <div class="delivery-card-desc">أي طلب بأكثر من ٢٥٠ جنيه يحصل على توصيل مجاني بغض النظر عن المنطقة</div>
+        </div>
+      </div>
+      <div class="delivery-card">
+        <div class="delivery-icon">🔄</div>
+        <div>
+          <div class="delivery-card-title">ضمان الجودة أو الاستبدال</div>
+          <div class="delivery-card-desc">لو طلبك وصلك غير مرضي، نعيد تحضيره مجاناً دون أي نقاش</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:var(--bg-deep);padding:7rem 0;overflow:hidden">
+  <div style="padding:0 8%">
+    <div class="section-overline">آراء عملاؤنا</div>
+    <h2 class="section-title">ماذا يقولون عن <em>فنجان</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="testimonials-wrap">
+    <div class="testimonials-track" id="testimonialsTrack"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="section-overline" style="justify-content:center">تواصل معنا</div>
+  <h2 class="cta-title">تعال <em>وجرب</em> بنفسك</h2>
+  <p class="cta-sub">زورنا في الفرع أو اطلب من بيتك — فنجانك ينتظرك في كل الأحوال</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:4rem">
+    <a href="#order" class="btn-primary">اطلب توصيل الآن</a>
+    <a href="tel:01000000000" class="btn-ghost">📞 اتصل بنا</a>
+  </div>
+  <div class="contact-grid">
+    <a class="contact-card" href="tel:01000000000">
+      <div class="contact-icon">📞</div>
+      <div><div class="contact-label">هاتف</div><div class="contact-val">01000000000</div></div>
+    </a>
+    <a class="contact-card" href="https://wa.me/201000000000" target="_blank">
+      <div class="contact-icon">💬</div>
+      <div><div class="contact-label">واتساب</div><div class="contact-val">راسلنا مباشرة</div></div>
+    </a>
+    <a class="contact-card" href="#">
+      <div class="contact-icon">📍</div>
+      <div><div class="contact-label">العنوان</div><div class="contact-val">شارع النيل، المدينة</div></div>
+    </a>
+    <a class="contact-card" href="#">
+      <div class="contact-icon">🕐</div>
+      <div><div class="contact-label">أوقات العمل</div><div class="contact-val">٨ص — ١٢م يومياً</div></div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">فنجان</div>
+      <p class="footer-brand-sub">كافيه يؤمن بأن كل لحظة تستحق قهوة استثنائية. نختار الأجود، ونحضّر بشغف، ونوصل بسرعة.</p>
+    </div>
+    <div>
+      <div class="footer-title">روابط سريعة</div>
+      <div class="footer-links">
+        <a href="#about">عن فنجان</a>
+        <a href="#menu">القائمة</a>
+        <a href="#specials">العروض</a>
+        <a href="#order">اطلب الآن</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">القهوة</div>
+      <div class="footer-links">
+        <a href="#">إسبريسو</a>
+        <a href="#">لاتيه وكابتشينو</a>
+        <a href="#">كولد برو</a>
+        <a href="#">قهوة تخصصية</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">تواصل</div>
+      <div class="footer-links">
+        <a href="tel:01000000000">📞 01000000000</a>
+        <a href="#">📍 شارع النيل</a>
+        <a href="#">⏰ ٨ص — ١٢م</a>
+        <a href="#">📧 hello@fanageen.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 فنجان كافيه — جميع الحقوق محفوظة</div>
+    <div class="footer-social">
+      <a href="#" class="social-btn">𝕏</a>
+      <a href="#" class="social-btn">in</a>
+      <a href="#" class="social-btn">▶</a>
+      <a href="#" class="social-btn">📸</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART FLOAT -->
+<button class="cart-float" onclick="scrollToOrder()" title="طلبك">
+  🛒
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif">
+  <div class="notif-icon">✅</div>
+  <div class="notif-text" id="notifText">تمت الإضافة لطلبك</div>
+</div>
+
+<script>
+// ===== DATA =====
+const menuItems = [
+  {id:1,cat:'hot',name:'إسبريسو دبل',desc:'شوت مضاعف من أجود حبوب البن الإثيوبي المحمّص غامق',price:35,badge:'',img:'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=500&q=80'},
+  {id:2,cat:'hot',name:'لاتيه كلاسيك',desc:'إسبريسو ناعم مع حليب بخار مثالي وطبقة كريمة رقيقة',price:45,badge:'الأكثر طلباً',img:'https://images.unsplash.com/photo-1561882468-9110d70d0283?w=500&q=80'},
+  {id:3,cat:'hot',name:'كابتشينو',desc:'توازن مثالي بين الإسبريسو والحليب البخاري والرغوة الكثيفة',price:45,badge:'',img:'https://images.unsplash.com/photo-1534778101976-62847782c213?w=500&q=80'},
+  {id:4,cat:'hot',name:'ماكياتو كراميل',desc:'إسبريسو بالكراميل الذهبي ورغوة الحليب الناعمة',price:50,badge:'',img:'https://images.unsplash.com/photo-1485808191679-5f86510bd9d7?w=500&q=80'},
+  {id:5,cat:'hot',name:'أمريكانو',desc:'إسبريسو نقي ممدد بالماء الساخن للحصول على قهوة خفيفة وعميقة',price:30,badge:'',img:'https://images.unsplash.com/photo-1520031441872-265e4ff70366?w=500&q=80'},
+  {id:6,cat:'cold',name:'كولد برو',desc:'قهوة مخمّرة على بارد لـ ١٢ ساعة — ناعمة وقوية وخالية من الحموضة',price:55,badge:'جديد',img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80'},
+  {id:7,cat:'cold',name:'آيس لاتيه',desc:'لاتيه بارد على ثلج كثير، مثالي لأيام الصيف الحارة',price:48,badge:'',img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&q=80'},
+  {id:8,cat:'cold',name:'فرابتشينو شوكولاتة',desc:'مزيج ثلجي من الشوكولاتة الداكنة والإسبريسو والكريمة المخفوقة',price:65,badge:'صيفي',img:'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=500&q=80'},
+  {id:9,cat:'special',name:'بستاشيو لاتيه',desc:'الفلاتر الأكثر طلباً — حليب الفستق الحلبي مع إسبريسو وكريمة خفيفة',price:60,badge:'ترند',img:'https://images.unsplash.com/photo-1571658235397-c1f4d3b2c042?w=500&q=80'},
+  {id:10,cat:'special',name:'لاتيه لافندر',desc:'لاتيه زهري اللون برائحة اللافندر الهادئة وطعم ناعم لا ينسى',price:58,badge:'',img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80'},
+  {id:11,cat:'food',name:'كرواسون باللوز',desc:'كرواسون طازج محشو بكريمة اللوز الفرنسية، محمّص بشكل مثالي',price:35,badge:'طازج',img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=80'},
+  {id:12,cat:'food',name:'تشيز كيك نيويورك',desc:'تشيز كيك كريمي غني على قاعدة البسكويت المقرمشة، كلاسيك أصيل',price:55,badge:'',img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80'},
+];
+
+const testimonials = [
+  {name:'أحمد السيد',role:'كاتب ومدوّن',quote:'فنجان غيّر فكرتي عن القهوة تماماً. اللاتيه هناك أحسن حاجة شربتها في حياتي.'},
+  {name:'مريم خالد',role:'مصممة جرافيك',quote:'الأجواء رائعة والقهوة أروع. بييجي ببالي كل ما أحتاج أحسن مكان للشغل.'},
+  {name:'كريم محمود',role:'مهندس',quote:'التوصيل سريع جداً والكولد برو بتاعهم خير ما في الدنيا. عميل ثابت من السنة الأولى.'},
+  {name:'سارة علي',role:'طالبة دكتوراه',quote:'مكاني المفضل لتحضير المشاريع. الهدوء والقهوة الممتازة يجعلان التركيز سهلاً.'},
+  {name:'يوسف إبراهيم',role:'رجل أعمال',quote:'كل صباح يبدأ بفنجان من فنجان. الجودة ثابتة دائماً وهذا نادر.'},
+  {name:'نور محمد',role:'طبيبة',quote:'الكرواسون بالقهوة مزيج مثالي. أنصح الجميع بتجربة الكابتشينو الصباحي.'},
+];
+
+// ===== CART STATE =====
+let cart = [];
+
+// ===== RENDER MENU =====
+function renderMenu(filter='all'){
+  const grid = document.getElementById('menuGrid');
+  const items = filter==='all' ? menuItems : menuItems.filter(i=>i.cat===filter);
+  grid.innerHTML = items.map(item=>`
+    <div class="menu-card fade-up">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="${item.img}" alt="${item.name}" loading="lazy">
+        ${item.badge ? `<div class="menu-card-badge">${item.badge}</div>` : ''}
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">${{hot:'ساخن',cold:'بارد',special:'تخصصي',food:'مأكولات'}[item.cat]}</div>
+        <div class="menu-card-name">${item.name}</div>
+        <div class="menu-card-desc">${item.desc}</div>
+        <div class="menu-card-footer">
+          <div class="menu-price"><span>ج</span>${item.price}</div>
+          <button class="add-btn" onclick="addToCart(${item.id})" title="أضف للطلب">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeFadeUps();
+}
+
+function filterMenu(cat, btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(cat);
+}
+
+// ===== CART =====
+function addToCart(id){
+  const item = menuItems.find(i=>i.id===id);
+  const existing = cart.find(i=>i.id===id);
+  if(existing) existing.qty++;
+  else cart.push({...item, qty:1});
+  updateCartUI();
+  showNotif(`تم إضافة ${item.name} ✓`);
+}
+
+function addToCartByName(name, price){
+  const existing = cart.find(i=>i.name===name);
+  if(existing) existing.qty++;
+  else cart.push({id:Date.now(), name, price, qty:1});
+  updateCartUI();
+  showNotif(`تم إضافة ${name} ✓`);
+}
+
+function updateCartUI(){
+  const total = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent = total;
+  const mini = document.getElementById('cartMini');
+  if(!cart.length){
+    mini.innerHTML = '<div class="cart-mini-empty">🛒 لا يوجد منتجات بعد — تصفح القائمة وأضف!</div>';
+    return;
+  }
+  const totalPrice = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  mini.innerHTML = cart.map(i=>`
+    <div class="cart-item">
+      <span style="font-family:Cairo,sans-serif;font-size:.82rem;color:var(--text-primary)">${i.name} ×${i.qty}</span>
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <span style="font-family:'Cormorant Garamond',serif;color:var(--gold)">${i.price*i.qty} ج</span>
+        <button onclick="removeFromCart('${i.id}')" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:.8rem;padding:.1rem .3rem" title="حذف">✕</button>
+      </div>
+    </div>
+  `).join('') + `
+    <div class="cart-total">
+      <span class="cart-total-label">الإجمالي</span>
+      <span class="cart-total-num">${totalPrice} ج</span>
+    </div>`;
+}
+
+function removeFromCart(id){
+  const idx = cart.findIndex(i=>String(i.id)===String(id));
+  if(idx===-1) return;
+  if(cart[idx].qty>1) cart[idx].qty--;
+  else cart.splice(idx,1);
+  updateCartUI();
+}
+
+// ===== ORDER =====
+function submitOrder(){
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const address = document.getElementById('faddress').value.trim();
+  if(!name||!phone||!address){showNotif('من فضلك أكمل بياناتك 🙏');return;}
+  if(!cart.length){showNotif('أضف منتجات من القائمة أولاً 🛒');return;}
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const items = cart.map(i=>`${i.name} ×${i.qty}`).join(', ');
+  const msg = `🛵 طلب جديد من فنجان كافيه\n\n👤 الاسم: ${name}\n📞 رقم: ${phone}\n📍 عنوان: ${address}\n\n☕ الطلبات:\n${items}\n\n💰 الإجمالي: ${total} جنيه\n\n⏰ ${new Date().toLocaleTimeString('ar-EG')}`;
+  const wa = `https://wa.me/201000000000?text=${encodeURIComponent(msg)}`;
+  window.open(wa,'_blank');
+  showNotif('جارٍ إرسال طلبك عبر واتساب! ✅');
+}
+
+// ===== NOTIF =====
+function showNotif(text){
+  const n = document.getElementById('notif');
+  document.getElementById('notifText').textContent = text;
+  n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'), 2800);
+}
+
+function scrollToOrder(){
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+
+// ===== TESTIMONIALS =====
+function renderTestimonials(){
+  const doubled = [...testimonials,...testimonials];
+  const track = document.getElementById('testimonialsTrack');
+  track.innerHTML = doubled.map(t=>`
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="t-quote">"${t.quote}"</div>
+      <div class="t-author">${t.name}</div>
+      <div class="t-role">${t.role}</div>
+    </div>
+  `).join('');
+}
+
+// ===== NAV SCROLL =====
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY>80);
+});
+
+// ===== FADE UP OBSERVER =====
+function observeFadeUps(){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}});
+  },{threshold:.1});
+  document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+}
+
+// ===== MOBILE MENU =====
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ===== INIT =====
+renderMenu();
+renderTestimonials();
+observeFadeUps();
+</script>
+</body>
+</html>
